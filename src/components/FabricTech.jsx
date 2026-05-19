@@ -25,7 +25,7 @@ const FabricTech = () => {
   ];
 
   return (
-    <section className="bg-vangoat-black py-20 md:py-32 text-vangoat-white">
+    <section id="fabric" className="bg-vangoat-black py-20 md:py-32 text-vangoat-white scroll-mt-28">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         <motion.div 
           className="text-center mb-16"

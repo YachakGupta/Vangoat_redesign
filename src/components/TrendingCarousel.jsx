@@ -4,13 +4,19 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ProductCard from './ProductCard';
 import { products } from '../data/products';
 
-const TrendingCarousel = ({ addToCart, toggleWishlist, isInWishlist }) => {
+const TrendingCarousel = ({
+  addToCart,
+  updateQuantity,
+  removeFromCart,
+  getCartQuantity,
+  toggleWishlist,
+  isInWishlist,
+}) => {
   const carouselRef = useRef(null);
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
-  // Duplicate products to make it look like a longer carousel
-  const carouselProducts = [...products, ...products.map(p => ({...p, id: p.id + 10}))];
+  const carouselProducts = [...products, ...products];
 
   const scroll = (direction) => {
     if (carouselRef.current) {
@@ -58,11 +64,14 @@ const TrendingCarousel = ({ addToCart, toggleWishlist, isInWishlist }) => {
           ref={carouselRef}
           className="flex gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-8 pr-6 lg:pr-10"
         >
-          {carouselProducts.map((product) => (
-            <div key={product.id} className="min-w-[280px] md:min-w-[320px] lg:min-w-[380px] snap-start shrink-0">
+          {carouselProducts.map((product, index) => (
+            <div key={`${product.id}-${index}`} className="min-w-[280px] md:min-w-[320px] lg:min-w-[380px] snap-start shrink-0">
               <ProductCard 
                 product={product} 
-                addToCart={addToCart} 
+                addToCart={addToCart}
+                cartQuantity={getCartQuantity(product.id)}
+                updateQuantity={updateQuantity}
+                removeFromCart={removeFromCart}
                 toggleWishlist={toggleWishlist}
                 isInWishlist={isInWishlist}
               />

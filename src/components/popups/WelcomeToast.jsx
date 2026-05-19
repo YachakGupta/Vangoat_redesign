@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, X } from 'lucide-react';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { navigateToShop } from '../../utils/navigation';
 
 const WelcomeToast = ({ isOpen, onClose }) => {
   const progressRef = useRef(null);
@@ -112,7 +113,11 @@ const WelcomeToast = ({ isOpen, onClose }) => {
               Maybe later
             </button>
             <button 
-              onClick={handleClose}
+              type="button"
+              onClick={() => {
+                handleClose();
+                navigateToShop('ALL');
+              }}
               className="flex-1 bg-[#0a0a0a] text-white border-none rounded-[8px] font-body text-[11px] font-medium uppercase tracking-[0.06em] py-[8px] hover:bg-[#222] transition-colors"
             >
               Shop now

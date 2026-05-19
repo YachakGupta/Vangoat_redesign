@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { navigateToShop } from '../utils/navigation';
 
 const PromoBanner = () => {
   return (
@@ -30,7 +31,11 @@ const PromoBanner = () => {
                 <span className="bg-vangoat-black text-vangoat-accent text-sm font-bold px-3 py-1 ml-2 tracking-widest uppercase">Save 25%</span>
               </div>
               
-              <button className="bg-vangoat-black text-vangoat-white font-display text-xl tracking-wider px-10 py-5 hover:bg-vangoat-accent hover:text-vangoat-black transition-colors duration-300 w-full sm:w-auto uppercase">
+              <button
+                type="button"
+                onClick={() => navigateToShop('BUNDLES')}
+                className="bg-vangoat-black text-vangoat-white font-display text-xl tracking-wider px-10 py-5 hover:bg-vangoat-accent hover:text-vangoat-black transition-colors duration-300 w-full sm:w-auto uppercase"
+              >
                 Shop The Bundle →
               </button>
             </motion.div>

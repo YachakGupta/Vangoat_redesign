@@ -1,9 +1,16 @@
 import { categories } from '../data/categories';
 import { motion } from 'framer-motion';
+import { navigateToShop } from '../utils/navigation';
+
+const SLUG_TO_TAB = {
+  mens: 'MEN',
+  womens: 'WOMEN',
+  bundles: 'BUNDLES',
+};
 
 const CategoryGrid = () => {
   return (
-    <section id="collections" className="py-20 md:py-32 bg-vangoat-gray">
+    <section id="collections" className="py-20 md:py-32 bg-vangoat-gray scroll-mt-28">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         
         <div className="text-center mb-12">
@@ -16,6 +23,15 @@ const CategoryGrid = () => {
           {categories.map((category, index) => (
             <motion.div 
               key={category.id}
+              role="button"
+              tabIndex={0}
+              onClick={() => navigateToShop(SLUG_TO_TAB[category.slug])}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  navigateToShop(SLUG_TO_TAB[category.slug]);
+                }
+              }}
               className={`group relative overflow-hidden rounded-2xl h-[400px] md:h-[500px] cursor-pointer ${index === 0 ? 'md:col-span-1 lg:col-span-2' : 'col-span-1'}`}
               whileHover={{ y: -4 }}
               initial={{ opacity: 0, y: 30 }}

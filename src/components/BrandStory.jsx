@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
+import { navigateToShop } from '../utils/navigation';
 
 const BrandStory = () => {
   return (
-    <section id="lookbook" className="py-20 md:py-32 bg-vangoat-white overflow-hidden">
+    <section id="lookbook" className="py-20 md:py-32 bg-vangoat-white overflow-hidden scroll-mt-28">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
           
@@ -47,8 +48,12 @@ const BrandStory = () => {
               </p>
             </div>
             
-            <button className="mt-10 font-display text-xl tracking-widest uppercase text-vangoat-black border-b-2 border-vangoat-black pb-1 hover:text-vangoat-accent hover:border-vangoat-accent transition-colors duration-300">
-              Our Story →
+            <button
+              type="button"
+              onClick={() => navigateToShop('ALL')}
+              className="mt-10 font-display text-xl tracking-widest uppercase text-vangoat-black border-b-2 border-vangoat-black pb-1 hover:text-vangoat-accent hover:border-vangoat-accent transition-colors duration-300"
+            >
+              Shop The Collection →
             </button>
           </motion.div>
 

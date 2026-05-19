@@ -2,6 +2,7 @@ export const products = [
   {
     id: 1,
     name: "Tactical Windbreaker",
+    audience: "unisex",
     category: "Outerwear",
     price: 189,
     originalPrice: 229,
@@ -17,6 +18,7 @@ export const products = [
   {
     id: 2,
     name: "Tactical Hoodie (Men)",
+    audience: "men",
     category: "Tops",
     price: 149,
     originalPrice: null,
@@ -32,6 +34,7 @@ export const products = [
   {
     id: 3,
     name: "Tactical Jogger (Women)",
+    audience: "women",
     category: "Bottoms",
     price: 129,
     originalPrice: null,
@@ -47,6 +50,7 @@ export const products = [
   {
     id: 4,
     name: "Tactical Pack (Full Set)",
+    audience: "bundle",
     category: "Bundle",
     price: 349,
     originalPrice: 467,

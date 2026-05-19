@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { navigateToShop } from '../../utils/navigation';
 
 const DiscountModal = ({ isOpen, onClose }) => {
   const [copied, setCopied] = useState(false);
@@ -96,7 +97,11 @@ const DiscountModal = ({ isOpen, onClose }) => {
               </div>
 
               <button 
-                onClick={onClose}
+                type="button"
+                onClick={() => {
+                  onClose();
+                  navigateToShop('ALL');
+                }}
                 className="w-full bg-[#0a0a0a] text-white border-none rounded-[10px] font-body text-[12px] font-medium uppercase tracking-[0.08em] p-[13px] hover:bg-[#222] transition-colors mt-[0.75rem]"
               >
                 Shop the collection →

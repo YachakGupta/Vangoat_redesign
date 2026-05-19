@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { navigateToShop, navigateToLookbook } from '../utils/navigation';
 
 const HeroSection = () => {
   const containerVariants = {
@@ -52,10 +53,18 @@ const HeroSection = () => {
           </motion.p>
           
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <button className="bg-vangoat-black text-vangoat-white font-display text-xl tracking-wider px-10 py-5 rounded-none hover:bg-vangoat-accent hover:text-vangoat-black transition-colors duration-300 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => navigateToShop('ALL')}
+              className="bg-vangoat-black text-vangoat-white font-display text-xl tracking-wider px-10 py-5 rounded-none hover:bg-vangoat-accent hover:text-vangoat-black transition-colors duration-300 w-full sm:w-auto"
+            >
               Shop The Collection
             </button>
-            <button className="border border-vangoat-black text-vangoat-black font-display text-xl tracking-wider px-10 py-5 rounded-none hover:bg-vangoat-black hover:text-vangoat-white transition-colors duration-300 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={navigateToLookbook}
+              className="border border-vangoat-black text-vangoat-black font-display text-xl tracking-wider px-10 py-5 rounded-none hover:bg-vangoat-black hover:text-vangoat-white transition-colors duration-300 w-full sm:w-auto"
+            >
               Explore Lookbook
             </button>
           </motion.div>

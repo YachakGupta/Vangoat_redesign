@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Camera, Send, Music } from 'lucide-react'; 
+import { X, Camera, Send, Music, Search, Heart, User } from 'lucide-react'; 
 
-const MobileMenu = ({ isOpen, onClose }) => {
+const MobileMenu = ({ isOpen, onClose, onSearch, onWishlist, onProfile, wishlistCount }) => {
   return (
     <AnimatePresence>
       {isOpen && (
@@ -22,7 +22,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
           >
             <div className="flex justify-between items-center p-6 border-b border-vangoat-gray">
               <span className="font-display text-2xl tracking-widest text-vangoat-black">VANGOAT</span>
-              <button onClick={onClose} aria-label="Close menu">
+              <button type="button" onClick={onClose} aria-label="Close menu">
                 <X size={24} className="text-vangoat-black hover:text-vangoat-accent" />
               </button>
             </div>
@@ -31,14 +31,39 @@ const MobileMenu = ({ isOpen, onClose }) => {
               <a href="#shop" className="text-vangoat-black hover:text-vangoat-accent transition-colors" onClick={onClose}>Shop</a>
               <a href="#collections" className="text-vangoat-black hover:text-vangoat-accent transition-colors" onClick={onClose}>Collections</a>
               <a href="#lookbook" className="text-vangoat-black hover:text-vangoat-accent transition-colors" onClick={onClose}>Lookbook</a>
-              <a href="#about" className="text-vangoat-black hover:text-vangoat-accent transition-colors" onClick={onClose}>About</a>
-              <a href="#collaborate" className="text-vangoat-black hover:text-vangoat-accent transition-colors" onClick={onClose}>Collaborate</a>
+              <a href="#fabric" className="text-vangoat-black hover:text-vangoat-accent transition-colors" onClick={onClose}>Fabric Tech</a>
             </div>
 
-            <div className="p-6 border-t border-vangoat-gray flex gap-4">
-              <a href="#" className="p-2 bg-vangoat-black text-vangoat-white rounded-full hover:bg-vangoat-accent hover:text-vangoat-black transition-colors"><Camera size={20} /></a>
-              <a href="#" className="p-2 bg-vangoat-black text-vangoat-white rounded-full hover:bg-vangoat-accent hover:text-vangoat-black transition-colors"><Music size={20} /></a>
-              <a href="#" className="p-2 bg-vangoat-black text-vangoat-white rounded-full hover:bg-vangoat-accent hover:text-vangoat-black transition-colors"><Send size={20} /></a>
+            <div className="p-6 border-t border-vangoat-gray flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={onSearch}
+                className="flex items-center gap-3 font-body text-base normal-case tracking-normal py-2 hover:text-vangoat-accent transition-colors"
+              >
+                <Search size={20} />
+                Search products
+              </button>
+              <button
+                type="button"
+                onClick={onWishlist}
+                className="flex items-center gap-3 font-body text-base normal-case tracking-normal py-2 hover:text-vangoat-accent transition-colors"
+              >
+                <Heart size={20} className={wishlistCount > 0 ? 'fill-red-500 text-red-500' : ''} />
+                Liked items {wishlistCount > 0 && `(${wishlistCount})`}
+              </button>
+              <button
+                type="button"
+                onClick={onProfile}
+                className="flex items-center gap-3 font-body text-base normal-case tracking-normal py-2 hover:text-vangoat-accent transition-colors"
+              >
+                <User size={20} />
+                My profile
+              </button>
+              <div className="flex gap-4 pt-2">
+                <a href="#" className="p-2 bg-vangoat-black text-vangoat-white rounded-full hover:bg-vangoat-accent hover:text-vangoat-black transition-colors" aria-label="Instagram"><Camera size={20} /></a>
+                <a href="#" className="p-2 bg-vangoat-black text-vangoat-white rounded-full hover:bg-vangoat-accent hover:text-vangoat-black transition-colors" aria-label="TikTok"><Music size={20} /></a>
+                <a href="#" className="p-2 bg-vangoat-black text-vangoat-white rounded-full hover:bg-vangoat-accent hover:text-vangoat-black transition-colors" aria-label="Telegram"><Send size={20} /></a>
+              </div>
             </div>
           </motion.div>
         </>
